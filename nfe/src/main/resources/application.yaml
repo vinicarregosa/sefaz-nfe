@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: sefaz-nfe-modulith
+
+  # 1. CONEXÃO COM O BANCO DE DADOS (PostgreSQL do Docker)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/sefaz_nfe_db
+    username: sefaz_user
+    password: sefaz_pass
+
+  # 2. CONFIGURAÇÃO DO JPA / HIBERNATE
+  jpa:
+    hibernate:
+      # 'update' cria as tabelas automaticamente no banco a partir das nossas classes @Entity
+      ddl-auto: update
+    # Mostra no console do VS Code os comandos SQL que o Spring executa por baixo dos panos
+    show-sql: true
+
+  # 3. CONEXÃO COM O APACHE KAFKA
+  kafka:
+    # Endereço do broker que configuramos no ADVERTISED_LISTENERS do Docker
+    bootstrap-servers: localhost:9092
+
+    # Configuração de quem ENVIA mensagens (Producer)
+    producer:
+      # A chave da mensagem (ex: chave de acesso da NF-e) será enviada como texto (String)
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      # O corpo da mensagem (nosso evento Java) será convertido automaticamente para JSON
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+    # Configuração de quem LÊ mensagens (Consumer)
+    consumer:
+      # Nome do grupo de consumidores (o Kafka usa isso para lembrar até qual mensagem este grupo já leu)
+      group-id: sefaz-malha-fiscal-group
+      # Se este grupo conectar pela primeira vez, lê desde a primeira mensagem existente no tópico
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      # Converte o JSON recebido do Kafka de volta para o nosso objeto Java
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        # Trava de segurança do Spring Kafka: ele só aceita converter JSON para classes
+        # que estejam dentro dos pacotes listados aqui.
+        
+        spring.json.trusted.packages: "*"
