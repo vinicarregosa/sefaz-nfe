@@ -35,11 +35,11 @@ public class NotaFiscal {
     private LocalDateTime dataAutorizacao;
 
 
-private NotaFiscal(){
+protected NotaFiscal(){
 
 }
 
-private NotaFiscal(String chaveAcesso, String cnpjEmitente, String ufDestino, BigDecimal valorTotal, BigDecimal valorIcms, String status, LocalDateTime dataAutorizacao) {
+public NotaFiscal(String chaveAcesso, String cnpjEmitente, String ufDestino, BigDecimal valorTotal, BigDecimal valorIcms) {
     this.chaveAcesso = chaveAcesso;
     this.cnpjEmitente = cnpjEmitente;
     this.ufDestino = ufDestino;
