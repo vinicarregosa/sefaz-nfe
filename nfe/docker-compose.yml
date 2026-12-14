@@ -7,7 +7,7 @@ services:
       POSTGRES_USER: sefaz_user
       POSTGRES_PASSWORD: sefaz_pass 
     ports:
-      - 5432:5432
+      - 5435:5432
 
   kafta:
     image: apache/kafka:3.8.0
