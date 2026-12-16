@@ -1,0 +1,26 @@
+server: 
+    port: 8082
+
+spring:
+    application:
+        name: notification-gateway
+    data-source:
+        url: jdbc:postgresql://localhost:5439/notification_db
+        username: postgres
+        password: postgres
+        driver-class-name: org.postgresql.Driver
+    jpa:
+        hibernate:
+            ddl-auto: update
+        show-sql: true
+    kafta:
+        bootstrap-servers: localhost:9093
+        consumer:
+            group-id: notification-gatway-group
+            auto-offset-reset: earliest
+            key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+            value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+            properties:
+                spring.json.trusted.packages: "*"
+                spring.json.use.type.headers: false
+                spring.json.value.default.type: br.gov.se.sefaz.domain.NfeAutorizadaPayload
